@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CUPS v3 — AI Coffee Sommelier · Personalized Taste Intelligence</title>
+  <meta name="description" content="AI-powered coffee recommendation with multi-agent intelligence, taste memory, and bean expertise."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="/static/styles.css"/>
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- ── SIDEBAR ── -->
+  <aside class="sidebar" id="sidebar">
+
+    <div class="sidebar-logo">
+      <div class="logo-mark">
+        <span class="logo-icon-text">☕</span>
+      </div>
+      <div class="logo-words">
+        <span class="logo-cups">CUPS</span>
+        <span class="logo-ver">v3 OS</span>
+      </div>
+    </div>
+
+    <div class="sidebar-divider"></div>
+
+    <!-- Taste Radar Chart -->
+    <div class="sidebar-section" id="radarSection" style="display:none">
+      <div class="section-label">Your Taste Profile</div>
+      <div class="radar-wrap">
+        <canvas id="radarChart" width="200" height="200"></canvas>
+      </div>
+      <div class="radar-legend">
+        <span class="legend-dot coffee-dot"></span><span>Coffee</span>
+        <span class="legend-dot profile-dot"></span><span>Your Profile</span>
+      </div>
+    </div>
+
+    <div class="sidebar-section radar-placeholder" id="radarPlaceholder">
+      <div class="section-label">Taste Intelligence</div>
+      <div class="placeholder-text">Your flavour map will appear here after your first recommendation.</div>
+    </div>
+
+    <!-- Taste Bars -->
+    <div class="sidebar-section" id="tasteBarsSection" style="display:none">
+      <div class="section-label">Taste Breakdown</div>
+      <div class="taste-bars-list" id="tasteBarsList"></div>
+    </div>
+
+    <div class="sidebar-divider"></div>
+
+    <!-- Quick prompts -->
+    <div class="sidebar-section">
+      <div class="section-label">Quick Prompts</div>
+      <div class="prompt-list" id="promptList">
+        <button class="prompt-btn" onclick="sendPrompt('I like very strong, bitter coffee — bold and intense')">🔥 Bold &amp; Intense</button>
+        <button class="prompt-btn" onclick="sendPrompt('Something smooth and sweet, milky and creamy')">🥛 Smooth &amp; Milky</button>
+        <button class="prompt-btn" onclick="sendPrompt('Give me something fruity and floral, light body')">🌸 Fruity &amp; Floral</button>
+        <button class="prompt-btn" onclick="sendPrompt('Dark and smoky with full body, no milk')">🌑 Dark &amp; Smoky</button>
+        <button class="prompt-btn" onclick="sendPrompt('Something refreshing and cold for a hot day')">🧊 Cold &amp; Refreshing</button>
+        <button class="prompt-btn" onclick="sendPrompt('I want to explore something exotic and complex')">✨ Exotic &amp; Wild</button>
+      </div>
+    </div>
+
+    <div class="sidebar-section" id="prefSection" style="display:none">
+      <div class="section-label">Learned Preferences</div>
+      <div class="pref-list" id="prefList"></div>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="agent-status">
+        <span class="status-dot active"></span>
+        <span>7 Agents · Online</span>
+      </div>
+      <div class="footer-text">CUPS v3.1 · Taste Intelligence OS</div>
+    </div>
+  </aside>
+
+  <!-- ── MAIN ── -->
+  <main class="main-area">
+
+    <!-- Header -->
+    <header class="app-header">
+      <button class="sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()">☰</button>
+      <div class="header-center">
+        <h1 class="header-title">AI Coffee Sommelier</h1>
+        <p class="header-sub">Personalized Taste Intelligence · 7-Agent System</p>
+      </div>
+      <div class="header-right">
+        <div class="agent-pill">
+          <div class="agent-indicator"></div>
+          <span>7 Agents Active</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Messages -->
+    <div class="messages-wrap" id="messagesWrap">
+      <div class="messages" id="messages">
+
+        <!-- Welcome screen -->
+        <div class="welcome-screen" id="welcomeScreen">
+          <div class="welcome-glyph">☕</div>
+          <h2 class="welcome-title">Welcome to CUPS v3</h2>
+          <p class="welcome-sub">Your multi-agent AI Coffee Sommelier.<br>Describe what you're craving — I'll read your taste.</p>
+          <div class="welcome-examples">
+            <span onclick="sendPrompt('I like something very strong and bitter')">Strong &amp; Bitter</span>
+            <span onclick="sendPrompt('Something fruity and floral, like a tea')">Fruity &amp; Floral</span>
+            <span onclick="sendPrompt('Dark, smoky, full body')">Dark &amp; Smoky</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Input Area -->
+    <div class="input-area">
+      <div class="input-container">
+        <div class="input-box" id="inputBox">
+          <textarea
+            id="messageInput"
+            class="message-input"
+            placeholder="Describe the coffee you're craving…"
+            rows="1"
+            maxlength="500"
+          ></textarea>
+          <button class="send-button" id="sendButton" onclick="sendMessage()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+            </svg>
+          </button>
+        </div>
+        <div class="input-hint">Press <kbd>Enter</kbd> to send · <kbd>Shift+Enter</kbd> for new line</div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
